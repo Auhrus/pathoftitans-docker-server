@@ -1,0 +1,27 @@
+services:
+  pathoftitans:
+    image: ghcr.io/auhrus/pathoftitans:latest
+    container_name: pathoftitans
+    restart: unless-stopped
+
+    ports:
+      - "7778:7778/tcp"
+      - "7780:7780/tcp"
+      - "7777:7777/udp"
+
+    environment:
+      username: "${ALDERON_USERNAME}"
+      password: "${ALDERON_PASSWORD}"
+      guid: "${SERVER_GUID}"
+      authtoken: "${AUTH_TOKEN}"
+
+      branch: "production"
+      port: "7778"
+      database: "Local"
+      additionalcommands: ""
+
+    volumes:
+      - pathoftitans-data:/opt/data/PathOfTitans/Saved
+
+volumes:
+  pathoftitans-data:
